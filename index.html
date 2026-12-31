@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PARTY TIME</title>
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #18243a;
+    background-color: white;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #0e1d34;
+}
+
+header {
+    background-color: #101d3a;
+    padding: 20px 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #8db9e8;
+    letter-spacing: 2px;
+}
+
+header nav a {
+    color: white;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+header nav a:hover {
+    color: #8db9e8;
+}
+
+.hero {
+    background:
+    linear-gradient(rgba(9,20,43,0.75), rgba(9,20,43,0.75)),
+    url("https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1600&q=85");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 60px 8%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    color: white;
+    font-size: 65px;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    color: #e0e6ef;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+
+.btn {
+    display: inline-block;
+    background-color: #28588b;
+    color: white;
+    padding: 13px 22px;
+    margin: 10px 5px 0 0;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #3975ad;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: #eaf1f8;
+    padding: 30px 8%;
+    text-align: center;
+}
+
+.features div {
+    padding: 15px;
+    border-right: 1px solid #cbd7e5;
+}
+
+.features div:last-child {
+    border: none;
+}
+
+.features h3 {
+    color: #183b68;
+    font-size: 20px;
+}
+
+.features p {
+    color: #68758a;
+    font-size: 13px;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 80px 8%;
+}
+
+.about-image {
+    width: 50%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.about-text {
+    width: 50%;
+}
+
+.about-text h2 {
+    color: #28588b;
+    font-size: 15px;
+}
+
+.about-text h1 {
+    color: #101d3a;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.about-text p {
+    color: #68758a;
+}
+
+.about-text ul {
+    margin: 20px;
+}
+
+.about-text li {
+    margin-bottom: 8px;
+}
+
+.services {
+    background-color: #edf3f9;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    color: #101d3a;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.services > p {
+    color: #68758a;
+}
+
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background-color: white;
+    padding: 30px 25px;
+    text-align: left;
+    border: 1px solid #dce5ef;
+    border-radius: 6px;
+}
+
+.service-card:hover {
+    border-color: #28588b;
+}
+
+.service-card h3 {
+    color: #101d3a;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #68758a;
+    font-size: 14px;
+}
+
+.packages {
+    background-color: white;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.packages h2 {
+    color: #101d3a;
+    font-size: 38px;
+}
+
+.packages > p {
+    color: #68758a;
+    margin-top: 10px;
+}
+
+.package-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.package-card {
+    background-color: white;
+    border: 1px solid #dce5ef;
+    padding: 30px 25px;
+    border-radius: 7px;
+}
+
+.package-card:nth-child(2) {
+    border: 2px solid #28588b;
+    background-color: #f5f9fd;
+}
+
+.package-card h3 {
+    color: #183b68;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.package-card p {
+    color: #68758a;
+    margin-bottom: 15px;
+}
+
+.package-card ul {
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+.package-card li {
+    color: #465269;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.package-card .btn {
+    text-align: center;
+    width: 100%;
+}
+
+.gallery {
+    background-color: #101d3a;
+    color: white;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.gallery h2 {
+    color: white;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.gallery > p {
+    color: #c1cad8;
+}
+
+.gallery-list,
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.gallery-list div,
+.gallery-item {
+    background-color: #183b68;
+    overflow: hidden;
+    border-radius: 7px;
+}
+
+.gallery-list img,
+.gallery-item img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-list h3,
+.gallery-item h3 {
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.contact {
+    background-color: #edf3f9;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #101d3a;
+    font-size: 38px;
+}
+
+.contact > p {
+    color: #68758a;
+}
+
+.contact-info {
+    margin: 35px 0;
+}
+
+.contact-info h3 {
+    color: #183b68;
+    font-size: 25px;
+}
+
+.contact-info p {
+    color: #68758a;
+    margin: 10px;
+}
+
+.contact form {
+    background-color: white;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    border: 1px solid #dce5ef;
+    border-radius: 7px;
+    text-align: left;
+}
+
+.contact form h3 {
+    color: #101d3a;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.contact form label {
+    display: block;
+    color: #45516a;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.contact form input,
+.contact form select,
+.contact form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #dfe3e9;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.contact form textarea {
+    height: 110px;
+}
+
+.contact form button {
+    width: 100%;
+    background-color: #28588b;
+    color: white;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact form button:hover {
+    background-color: #3975ad;
+}
+footer {
+    background-color: #0b152c;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    color: #8db9e8;
+    letter-spacing: 2px;
+}
+
+footer p {
+    color: #c1cad8;
+    margin: 15px;
+}
+
+footer nav {
+    margin: 20px;
+}
+
+footer nav a {
+    color: white;
+    margin: 10px;
+    font-size: 13px;
+}
+
+footer nav a:hover {
+    color: #8db9e8;
+}
+
+@media (max-width: 768px) {
+
+    header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header nav {
+        text-align: center;
+    }
+
+    header nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .features,
+    .service-list,
+    .package-list,
+    .gallery-list,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about-image,
+    .about-text {
+        width: 100%;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+}.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #ffffff;
+}
+
+body {
+  padding-top: 60px;
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+
+            <h2>PARTY TIME</h2>
+
+            <nav>
+                <a href="#home">Нүүр</a>
+                <a href="#services">Үйлчилгээ</a>
+                <a href="#packages">Багц</a>
+                <a href="#gallery">Галерей</a>
+                <a href="#contact">Холбоо барих</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p>Таны онцгой мөч · Бидний ур чадвар</p>
+
+            <h1>PARTY TIME</h1>
+
+            <p>
+                Таны баярыг мартагдашгүй болгоё!
+                Бид таны онцгой өдрийг төлөвлөж,
+                чимэглэл, хоол үйлчилгээ, хөгжим,
+                гэрэлтүүлэг болон бусад үйлчилгээг
+                нэг дороос санал болгож байна.
+            </p>
+
+            <a href="#services" class="btn">ҮЙЛЧИЛГЭЭГ ҮЗЭХ</a>
+
+            <a href="#packages" class="btn">БАГЦУУДТАЙ ТАНИЛЦАХ</a>
+
+        </div>
+
+    </section>
+    <section class="features">
+
+        <div>
+            <h3>Нэг дороос</h3>
+            <p>Цогц үйлчилгээ</p>
+        </div>
+
+        <div>
+            <h3>Таны хүсэлтээр</h3>
+            <p>Захиалгат шийдэл</p>
+        </div>
+
+        <div>
+            <h3>Онцгой мөч</h3>
+            <p>Мартагдашгүй дурсамж</p>
+        </div>
+
+    </section>
+
+
+    <section class="about" id="about">
+
+        <div class="about-image">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcST5bZCYGxVMzg3yihvTZeIpJdyhVgtSMkL_iE0IXrEMg&s=10" alt="Баярын ширээний чимэглэл">
+        </div>
+
+        <div class="about-text">
+
+            <h2>Бидний тухай</h2>
+
+            <h1>Таны төсөөллийг бодит баяр болгоно</h1>
+
+            <p>
+                Party Time нь төрсөн өдөр, хурим,
+                байгууллагын арга хэмжээ болон бусад
+                онцгой баяр ёслолыг зохион байгуулах
+                үйлчилгээ үзүүлдэг.
+            </p>
+
+            <ul>
+                <li>Хувийн төлөвлөлт</li>
+                <li>Чимэглэл, тохижилт</li>
+                <li>Хоол, кейтеринг</li>
+                <li>Хөгжим, гэрэлтүүлэг</li>
+            </ul>
+
+            <a href="#contact" class="btn">БИДЭНТЭЙ ХОЛБОГДОХ</a>
+
+        </div>
+
+    </section>
+
+    <section class="services" id="services">
+
+        <h2>Үйлчилгээ</h2>
+
+        <p>
+            Таны арга хэмжээг эхнээс нь дуустал
+            төлөвлөж, хэрэгжүүлэхэд шаардлагатай
+            үйлчилгээг нэг дороос.
+        </p>
+
+        <div class="service-list">
+
+            <div class="service-card">
+                <h3>✧ Сэдэвчилсэн арга хэмжээ</h3>
+                <p>Тодорхой сэдэв, өнгө, загварт тохируулан зохион байгуулах.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>⌂ Асар майхантай үдэшлэг</h3>
+                <p>Гадна талбайд майхантай арга хэмжээ зохион байгуулах.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>♡ Онцгой баяр ёслол</h3>
+                <p>Төрсөн өдөр, хурим болон бусад баярын зохион байгуулалт.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>♫ Үзвэр, цэнгээний хөтөлбөр</h3>
+                <p>Арга хэмжээний хөтөлбөр, үзвэр үйлчилгээ.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>✦ Хандивын арга хэмжээ</h3>
+                <p>Хандивын үйл ажиллагааны зохион байгуулалт.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>♨ Захиалгат кейтеринг</h3>
+                <p>Үйлчлүүлэгчийн хүсэлтэд тохирсон хоол үйлчилгээ.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>❀ Чимэглэл</h3>
+                <p>Сэдэвчилсэн чимэглэл, тайз, зураг авах хэрэглэл.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>▤ Урилга, хэвлэмэл материал</h3>
+                <p>Урилга болон бусад хэвлэмэл бүтээгдэхүүн.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>☼ Дуу, гэрэлтүүлэг</h3>
+                <p>Дууны төхөөрөмж, гэрэлтүүлгийн үйлчилгээ.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="packages" id="packages">
+
+        <h2>Үйлчилгээний багцууд</h2>
+
+        <p>
+            Өөрийн арга хэмжээний цар хүрээ,
+            хэрэгцээнд тохируулан багцаа сонгоорой.
+        </p>
+
+        <div class="package-list">
+
+
+            <div class="package-card">
+
+                <h3>Bronze</h3>
+
+                <p>Хүрэл багц — баярын үндсэн хэрэгцээнд.</p>
+
+                <ul>
+                    <li>Өрөөний чимэглэл: бөмбөлөг, баннер</li>
+                    <li>Ширээний чимэглэл</li>
+                    <li>DJ-ийн хөтөлбөр</li>
+                    <li>Хүйтэн буфет</li>
+                </ul>
+
+                <a href="#contact" class="btn">ЭНЭ БАГЦЫГ СОНГОХ</a>
+
+            </div>
+
+
+            <div class="package-card">
+
+                <h3>Silver</h3>
+
+                <p>Мөнгөн багц — илүү бүрэн үйлчилгээ.</p>
+
+                <ul>
+                    <li>Хүрэл багцын бүх үйлчилгээ</li>
+                    <li>Урилгын дизайн, зохион байгуулалт</li>
+                    <li>Үдэшлэгийн дараах цэвэрлэгээ</li>
+                    <li>Амьд хөгжмийн хамтлаг</li>
+                    <li>Хүйтэн буфет болон зөөлөн ундаа</li>
+                </ul>
+
+                <a href="#contact" class="btn">ЭНЭ БАГЦЫГ СОНГОХ</a>
+
+            </div>
+
+            <div class="package-card">
+
+                <h3>Gold</h3>
+
+                <p>Алтан багц — өргөн хүрээний зохион байгуулалт.</p>
+
+                <ul>
+                    <li>Мөнгөн багцын бүх үйлчилгээ</li>
+                    <li>Газар дээр нь ажиллах ажилтнууд</li>
+                    <li>Зочдын байр болон тээврийн зохион байгуулалт</li>
+                    <li>Амьд хөгжмийн хамтлаг болон илбэчин</li>
+                    <li>Халуун, хүйтэн буфет болон зөөлөн ундаа</li>
+                </ul>
+
+                <a href="#contact" class="btn">ЭНЭ БАГЦЫГ СОНГОХ</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+        <section class="gallery" id="gallery">
+    <div class="container">
+        <h2>Баярын мөчүүд</h2>
+        <p>Бидний зохион байгуулсан онцгой баярууд</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600" alt="Төрсөн өдөр">
+                <h3>Төрсөн өдөр</h3>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Хурим">
+                <h3>Хуримын баяр</h3>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600" alt="Байгууллагын арга хэмжээ">
+                <h3>Байгууллагын арга хэмжээ</h3>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600" alt="Гадаа үдэшлэг">
+                <h3>Гадаа үдэшлэг</h3>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600" alt="Сэдэвчилсэн баяр">
+                <h3>Сэдэвчилсэн баяр</h3>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Ширээний чимэглэл">
+                <h3>Ширээний чимэглэл</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="contact" id="contact">
+
+        <h2>Холбоо барих</h2>
+
+        <p>
+            Танд ямар нэгэн арга хэмжээ зохион байгуулах
+            хүсэл байгаа бол бидэнд хүсэлтээ илгээгээрэй.
+        </p>
+
+        <div class="contact-info">
+
+            <h3>Бидэнтэй холбогдоорой!</h3>
+
+            <p>Таны санааг сонсоход бэлэн байна.</p>
+
+            <p>✉ И-мэйл: Өөрийн и-мэйл хаягаа оруулна уу</p>
+
+            <p>☎ Утас: Өөрийн утасны дугаараа оруулна уу</p>
+
+            <p>⌖ Байршил: Улаанбаатар, Монгол Улс</p>
+
+        </div>
+
+        <form>
+
+            <h3>Хүсэлт илгээх</h3>
+
+            <label>Нэр</label>
+            <input type="text" placeholder="Таны нэр" required>
+
+            <label>Утасны дугаар</label>
+            <input type="tel" placeholder="Утасны дугаар" required>
+
+            <label>И-мэйл хаяг</label>
+            <input type="email" placeholder="И-мэйл хаяг" required>
+
+            <label>Үйлчилгээний төрөл</label>
+
+            <select>
+                <option>Сонгоно уу</option>
+                <option>Төрсөн өдөр</option>
+                <option>Хурим</option>
+                <option>Байгууллагын арга хэмжээ</option>
+                <option>Сэдэвчилсэн арга хэмжээ</option>
+                <option>Кейтеринг</option>
+                <option>Бусад</option>
+            </select>
+
+            <label>Сонирхож буй багц</label>
+
+            <select>
+                <option>Одоогоор сонгоогүй</option>
+                <option>Bronze</option>
+                <option>Silver</option>
+                <option>Gold</option>
+                <option>Захиалгат багц</option>
+            </select>
+
+            <label>Нэмэлт мэдээлэл</label>
+
+            <textarea placeholder="Нэмэлт мэдээллээ бичнэ үү"></textarea>
+
+            <button type="submit">ХҮСЭЛТ ИЛГЭЭХ</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+
+        <h2>PARTY TIME</h2>
+
+        <p>
+            Таны баярыг мартагдашгүй болгоё.
+            Онцгой мөч бүрийг хамтдаа бүтээцгээе.
+        </p>
+
+        <nav>
+            <a href="#home">Нүүр</a>
+            <a href="#services">Үйлчилгээ</a>
+            <a href="#packages">Багц</a>
+            <a href="#gallery">Галерей</a>
+            <a href="#contact">Холбоо барих</a>
+        </nav>
+
+        <p>© 2026 PARTY TIME. Бүх эрх хуулиар хамгаалагдсан.</p>
+
+    </footer>
+
+</body>
+</html>
